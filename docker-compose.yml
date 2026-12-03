@@ -1,0 +1,11 @@
+services:
+  rehearsal:
+    build: .
+    image: pod-sidecar-rehearsal:local
+    ports:
+      - "8000:8000"
+    environment:
+      # 编排器回调自身内置 HTTP 回调的地址（容器内回环即可）
+      SELF_BASE_URL: http://127.0.0.1:8000
+      # SIDECAR_IMAGE: fluent/fluent-bit:2.2
+    restart: unless-stopped
